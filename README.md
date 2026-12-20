@@ -70,7 +70,7 @@ To build the test station yourself, you only need a few basic components:
 ## Full Documentation (PDF)
 Everything inside the code, timers, DMA pipeline, and breadboard circuit is documented cleanly in PDF format:
 * [Technical Architecture & Code Analysis (English PDF)](docs/STM32F446RE%20Mini%20Oscilloscope%20-%20Technical%20Architecture%20and%20Code%20Analysis.pdf)
-* [Teknik Mimari ve Kod Analizi (Türkçe PDF)](docs/STM32_Mini_Oscilloscope_Teknik_Mimari_TR.pdf)
+
 * [Breadboard Hardware & Circuit Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf)
 
 ## What's Next? (Open for Contributions)

@@ -1,5 +1,4 @@
-[readme.md](https://github.com/user-attachments/files/36601470/readme.md)
-
+[readme.md](https://github.com/user-attachments/files/36601623/readme.md)
 # STM32F446RE Mini Oscilloscope & RC Filter Test Station
 
 A compact, standalone **signal generator** and **real-time digital oscilloscope** running together on a single **NUCLEO-F446RE** board.
@@ -27,7 +26,7 @@ To build the test station yourself, you only need a few basic components:
 * **Pushbuttons / Switch** (for Wave Select, Hold, and Graph/Analysis mode)
 
 > **How the circuit works in short:** The 100 kHz PWM output from `PA8` is smoothed by a two-stage RC low-pass filter into a clean analog waveform. Before returning to the STM32's analog input (`PA0`), it passes through the 10 kΩ protection resistor to keep the ADC pin safe from voltage spikes or breadboard wiring mistakes.
-> For step-by-step wiring, breadboard row placement, and troubleshooting, check the [Breadboard Hardware Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf).
+> For step-by-step wiring, breadboard row placement, and troubleshooting, check the Breadboard Hardware Guide PDF inside the `docs/` folder.
 
 ## Key Pin Connections
 * `PA8 (D7)` — Signal Generator PWM Output (`TIM1_CH1`)
@@ -40,22 +39,20 @@ To build the test station yourself, you only need a few basic components:
 
 *(Pins `PA1`, `PA4`, `PB0` for potentiometers and `PB6`, `PB7`, `PB4` for a rotary encoder are already configured in CubeMX for future expansion.)*
 
-## Photos & CubeMX Setup
+## Where to Find Photos & CubeMX Screenshots
+All project photos, OLED outputs, and STM32CubeMX screenshots are located in the **`docs/images/`** folder:
+* `oled_sin_pp.jpg` — OLED Display showing live Sine wave and Vpp / DC measurements
+* `oled_status_scope.jpg` — OLED Display showing scope status (`500 HZ`, `I2C 0x3C`, waveform)
+* `hardware_setup.jpg` — Complete breadboard and NUCLEO-F446RE hardware setup
+* `nucleo_board.jpg` — Close-up wiring view of the NUCLEO-F446RE board
+* `pinout & configuration.jpeg` — STM32CubeMX Pinout & Configuration view
+* `clock configuration.jpg` — STM32CubeMX 180 MHz Clock Tree configuration
 
-**OLED Display — Live Sine Wave & Status View**
-
-![OLED Sine Wave](docs/images/oled_sin_pp.jpg)
-![OLED Status Scope](docs/images/oled_status_scope.jpg)
-
-**Breadboard & NUCLEO-F446RE Hardware Setup**
-
-![Complete Hardware Setup](docs/images/hardware_setup.jpg)
-![NUCLEO Board Wiring](docs/images/nucleo_board.jpg)
-
-**STM32CubeMX Pinout & 180 MHz Clock Configuration**
-
-![CubeMX Pinout](docs/images/pinout%20%26%20configuration.jpeg)
-![CubeMX Clock Tree](docs/images/clock%20configuration.jpg)
+## Full Documentation (PDF)
+All technical reports and circuit guides are stored in the **`docs/`** folder:
+* `STM32F446RE Mini Oscilloscope - Technical Architecture and Code Analysis.pdf` — Full technical architecture and code analysis (English)
+* `STM32_Mini_Oscilloscope_Teknik_Mimari_TR.pdf` — Full technical architecture and code analysis (Turkish)
+* `STM32_Breadboard_Hardware_Guide.pdf` — Step-by-step breadboard wiring, node map, BOM, and troubleshooting guide
 
 ## How to Build & Run
 1. **Clone this repository:**
@@ -67,16 +64,10 @@ To build the test station yourself, you only need a few basic components:
 3. **Important check:** Make sure `MX_DMA_Init()` is always called **before** `MX_ADC1_Init()` inside `main.c`.
 4. **Flash to board:** Connect the NUCLEO-F446RE over USB, build (`Ctrl+B`), and run (`F11`). Once ready, the onboard `LD2` LED lights up and the OLED initializes automatically.
 
-## Full Documentation (PDF)
-Everything inside the code, timers, DMA pipeline, and breadboard circuit is documented cleanly in PDF format:
-* [Technical Architecture & Code Analysis (English PDF)](docs/STM32F446RE%20Mini%20Oscilloscope%20-%20Technical%20Architecture%20and%20Code%20Analysis.pdf)
-
-* [Breadboard Hardware & Circuit Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf)
-
 ## What's Next? (Open for Contributions)
 The core project is complete and fully functional, and two natural expansion paths are already prepared in the hardware configuration:
 * **Potentiometer Controls (`ADC2`):** Using `PA1`, `PA4`, and `PB0` to adjust frequency, amplitude/offset, and timebase live.
 * **Rotary Encoder Interface (`TIM4` + `ENC_SW`):** Adding a lightweight OLED menu and measurement cursors during `HOLD` mode.
 
 ## License
-Released under the [MIT License](LICENSE). Feel free to use, modify, and learn from it!
+This project is released under the **MIT License** (see the `LICENSE` file in the root directory). Feel free to use, modify, and learn from it!

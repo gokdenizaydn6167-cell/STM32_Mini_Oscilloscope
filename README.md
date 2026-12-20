@@ -1,4 +1,5 @@
-[readme.md](https://github.com/user-attachments/files/36601353/readme.md)
+[readme.md](https://github.com/user-attachments/files/36601470/readme.md)
+
 # STM32F446RE Mini Oscilloscope & RC Filter Test Station
 
 A compact, standalone **signal generator** and **real-time digital oscilloscope** running together on a single **NUCLEO-F446RE** board.
@@ -19,23 +20,23 @@ This project is designed for students, hobbyists, and anyone learning embedded s
 To build the test station yourself, you only need a few basic components:
 * **1×** NUCLEO-F446RE development board
 * **1×** 0.96" I2C OLED Display (SSD1306, 128×64)
-* **2×** 1 kΩ Resistors (used in the RC filter stage and signal conditioning)
+* **2×** 1 kΩ Resistors (used in the 2-stage RC low-pass filter)
 * **1×** 10 kΩ Resistor (used for ADC input protection / current limiting)
-* **3×** 100 nF Ceramic Capacitors (PWM low-pass filtering & power/signal decoupling)
+* **3×** 100 nF Ceramic Capacitors (2× PWM low-pass filtering & 1× power decoupling)
 * **1×** 10 µF Electrolytic Capacitor (3.3 V breadboard rail stabilization)
 * **Pushbuttons / Switch** (for Wave Select, Hold, and Graph/Analysis mode)
 
-> **How the circuit works in short:** The PWM output from `PA8` is smoothed by the RC low-pass filter stage into an analog waveform. Before returning to the STM32's analog input (`PA0`), it passes through the protection resistor and decoupling stage to keep the ADC pin safe from voltage spikes or breadboard wiring mistakes.
-> For step-by-step wiring logic and component roles, check the [Breadboard Hardware Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf).
+> **How the circuit works in short:** The 100 kHz PWM output from `PA8` is smoothed by a two-stage RC low-pass filter into a clean analog waveform. Before returning to the STM32's analog input (`PA0`), it passes through the 10 kΩ protection resistor to keep the ADC pin safe from voltage spikes or breadboard wiring mistakes.
+> For step-by-step wiring, breadboard row placement, and troubleshooting, check the [Breadboard Hardware Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf).
 
 ## Key Pin Connections
-* `PA8` — Signal Generator PWM Output (`TIM1_CH1`)
+* `PA8 (D7)` — Signal Generator PWM Output (`TIM1_CH1`)
 * `PA0 (A0)` — Oscilloscope Analog Input (`ADC1_IN0`, via protection stage)
-* `PB8` — OLED I2C Clock (`I2C1_SCL`)
-* `PB9` — OLED I2C Data (`I2C1_SDA`)
-* `PB10` — Waveform Button (`SIN` / `TRI` / `SQR`, internal pull-up)
-* `PC1` — Hold / Freeze Button (internal pull-up)
-* `PC0` — Mode Switch (Graph vs. Analysis, internal pull-up)
+* `PB8 (D15)` — OLED I2C Clock (`I2C1_SCL`)
+* `PB9 (D14)` — OLED I2C Data (`I2C1_SDA`)
+* `PB10 (D6)` — Waveform Button (`SIN` / `TRI` / `SQR`, internal pull-up)
+* `PC1 (A4)` — Hold / Freeze Button (internal pull-up)
+* `PC0 (A5)` — Mode Switch (Graph vs. Analysis, internal pull-up)
 
 *(Pins `PA1`, `PA4`, `PB0` for potentiometers and `PB6`, `PB7`, `PB4` for a rotary encoder are already configured in CubeMX for future expansion.)*
 
@@ -53,8 +54,8 @@ To build the test station yourself, you only need a few basic components:
 
 **STM32CubeMX Pinout & 180 MHz Clock Configuration**
 
-![CubeMX Pinout](docs/images/cubemx_pinout.png)
-![CubeMX Clock Tree](docs/images/cubemx_clock.png)
+![CubeMX Pinout](docs/images/pinout%20%26%20configuration.jpeg)
+![CubeMX Clock Tree](docs/images/clock%20configuration.jpg)
 
 ## How to Build & Run
 1. **Clone this repository:**
@@ -68,7 +69,8 @@ To build the test station yourself, you only need a few basic components:
 
 ## Full Documentation (PDF)
 Everything inside the code, timers, DMA pipeline, and breadboard circuit is documented cleanly in PDF format:
-* [Technical Architecture & Code Analysis (English PDF)](docs/STM32F446RE Mini Oscilloscope - Technical Architecture and Code Analysis.pdf)
+* [Technical Architecture & Code Analysis (English PDF)](docs/STM32F446RE%20Mini%20Oscilloscope%20-%20Technical%20Architecture%20and%20Code%20Analysis.pdf)
+* [Teknik Mimari ve Kod Analizi (Türkçe PDF)](docs/STM32_Mini_Oscilloscope_Teknik_Mimari_TR.pdf)
 * [Breadboard Hardware & Circuit Guide (PDF)](docs/STM32_Breadboard_Hardware_Guide.pdf)
 
 ## What's Next? (Open for Contributions)
